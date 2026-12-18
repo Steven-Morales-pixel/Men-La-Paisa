@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffd51b">
+  <meta name="description" content="Consulta los menús de Cafetería La Paisa y Congelados.">
+  <title>Menú | La Paisa</title>
+  <style>
+    :root {
+      --yellow: #ffd51b;
+      --red: #c9161d;
+      --ink: #17130b;
+      --cream: #fff9df;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(255,255,255,.48), transparent 24rem),
+        linear-gradient(180deg, #ffe45a 0%, #ffd51b 45%, #ffca0a 100%);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    header {
+      text-align: center;
+      padding: 34px 16px 22px;
+    }
+    .brand {
+      display: inline-block;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 6vw, 3.3rem);
+      font-weight: 900;
+      font-style: italic;
+      color: var(--red);
+      letter-spacing: -2px;
+      text-shadow: 2px 3px 0 #fff, 4px 5px 0 var(--ink);
+    }
+    .subtitle {
+      margin-top: 8px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+    .intro {
+      margin: 16px auto 0;
+      max-width: 620px;
+      font-size: .98rem;
+      line-height: 1.5;
+    }
+    main {
+      width: min(100% - 28px, 900px);
+      margin: 0 auto 42px;
+      display: grid;
+      gap: 24px;
+    }
+    .menu-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(55, 35, 0, .22);
+      background: var(--cream);
+      cursor: zoom-in;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .menu-image:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(55, 35, 0, .28);
+    }
+    footer {
+      text-align: center;
+      padding: 20px 14px 30px;
+      font-weight: 800;
+      font-style: italic;
+    }
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0,0,0,.92);
+      cursor: zoom-out;
+    }
+    .viewer.open { display: flex; }
+    .viewer img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      border: 0;
+      color: white;
+      background: transparent;
+      font-size: 2.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    @media (min-width: 700px) {
+      main { gap: 30px; }
+      .menu-image { border-radius: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .menu-image { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">La Paisa</div>
+    <div class="subtitle">Cafetería y Congelados</div>
+    <!-- <p class="intro">Consulta nuestros menús y descubre lo que tenemos preparado para ti.</p> -->
+  </header>
+
+  <main aria-label="Menús de La Paisa">
+    <img class="menu-image" src="images/menu-fritos.png" alt="Menú de fritos de La Paisa" loading="eager">
+    <img class="menu-image" src="images/menu-bebidas.png" alt="Menú de bebidas de La Paisa" loading="lazy">
+    <img class="menu-image" src="images/menu-desayunos.png" alt="Menú de desayunos de La Paisa" loading="lazy">
+  </main>
+
+  <!-- <footer>¡Sabor Paisa en cada antojo!</footer> -->
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="close" id="closeViewer" aria-label="Cerrar">&times;</button>
+    <img id="viewerImage" alt="">
+  </div>
+
+  <script>
+    const viewer = document.getElementById('viewer');
+    const viewerImage = document.getElementById('viewerImage');
+    const closeViewer = () => {
+      viewer.classList.remove('open');
+      viewerImage.src = '';
+    };
+
+    document.querySelectorAll('.menu-image').forEach((image) => {
+      image.addEventListener('click', () => {
+        viewerImage.src = image.src;
+        viewerImage.alt = image.alt;
+        viewer.classList.add('open');
+      });
+    });
+
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer || event.target === closeViewer) closeViewer();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeViewer();
+    });
+  </script>
+</body>
+</html>
